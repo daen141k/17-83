@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#596376" />
+    <meta name="description" content="17:83 — снежный перевал, на котором минута длится 83 секунды." />
+    <title>17:83 — Белая мгла</title>
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+  </head>
+  <body>
+    <main>
+      <canvas
+        id="scene"
+        tabindex="0"
+        aria-label="Снежный перевал. Удерживайте пробел или нажмите и удерживайте, чтобы остановить время."
+      ></canvas>
+      <canvas id="labels" aria-hidden="true"></canvas>
+      <header>
+        <h1>
+          <button id="home" aria-label="17:83 — вернуться к началу">
+            <img src="/mark.svg" alt="" width="50" height="50" />
+          </button>
+        </h1>
+        <div class="tools">
+          <button id="sound" aria-pressed="false">
+            <span class="bars" aria-hidden="true"></span><span id="state">Звук выкл</span>
+          </button>
+          <button id="about" aria-haspopup="dialog">Инфо <span class="plus"></span></button>
+        </div>
+      </header>
+      <footer>
+        <div class="progress">
+          <button id="first" aria-label="Белая мгла" aria-current="step">01</button>
+          <div class="track">
+            <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Положение камеры" />
+          </div>
+          <button id="last" aria-label="Между ударами">02</button>
+        </div>
+        <button id="scroll">
+          <svg width="12" height="23" viewBox="0 0 12 23" fill="none" stroke="currentColor">
+            <path d="M6 0v22m-5-5 5 5 5-5" /></svg
+          ><span id="prompt">Прокрутите вниз</span>
+        </button>
+        <button id="full" aria-label="На весь экран" title="На весь экран">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M2 9V2h7m6 0h7v7m0 6v7h-7m-6 0H2v-7" />
+          </svg>
+        </button>
+      </footer>
+      <p id="notice" role="status"></p>
+      <dialog id="info" aria-labelledby="info-title">
+        <button id="close" aria-label="Закрыть"><span class="plus"></span></button>
+        <div class="folio">17:83　/　Белая мгла</div>
+        <h2 id="info-title">Время занесло снегом.</h2>
+        <p>
+          На этом перевале минута длится восемьдесят три секунды. Здесь можно остановить любую из них и
+          увидеть, как снежинки застывают в воздухе.
+        </p>
+        <p>
+          Ведите курсор вдоль обода. Зажмите кнопку мыши или пробел, чтобы остановить время. На телефоне
+          удерживайте палец.
+        </p>
+        <p>
+          Прокрутка, вертикальный жест и стрелки ↑ ↓ ведут внутрь механизма и обратно. Шкала внизу позволяет
+          задержаться в любой точке пути.
+        </p>
+      </dialog>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
