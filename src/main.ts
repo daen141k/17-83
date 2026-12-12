@@ -30,19 +30,31 @@ modal.onclick = (e) => {
   const b = modal.getBoundingClientRect()
   if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) modal.close()
 }
-get('sound').onclick = async () => {
+let soundWanted = true
+async function syncSound() {
+  get('sound').setAttribute('aria-pressed', String(soundWanted))
+  get('state').textContent = soundWanted ? 'Звук вкл' : 'Звук выкл'
   if (score.busy) return
   try {
-    get('state').textContent = 'Звук ···'
-    await score.toggle()
-    get('sound').setAttribute('aria-pressed', String(score.on))
-    get('state').textContent = score.on ? 'Звук вкл' : 'Звук выкл'
+    while (score.on !== soundWanted) await score.toggle()
     if (!score.on) bars.forEach(({ bar, value }) => (bar.style.transform = 'scaleY(' + value + ')'))
   } catch {
+    soundWanted = false
+    get('sound').setAttribute('aria-pressed', 'false')
     get('state').textContent = 'Звук выкл'
     notice('Не удалось включить звук')
   }
 }
+get('sound').onclick = () => {
+  soundWanted = !soundWanted
+  void syncSound()
+}
+for (const event of ['pointerdown', 'touchend', 'keydown', 'click']) {
+  window.addEventListener(event, (e) => {
+    if (soundWanted && !get('sound').contains(e.target as Node)) score.unlock()
+  }, true)
+}
+void syncSound()
 if (!document.fullscreenEnabled) get('full').style.visibility = 'hidden'
 get('full').onclick = async () => {
   try {

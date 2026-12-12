@@ -51,7 +51,7 @@ export class Score {
   }
   private async init() {
     const c = (this.ctx = new AudioContext())
-    const active = c.resume()
+    void c.resume().catch(() => {})
     this.master = c.createGain()
     this.master.gain.value = 0
     this.gears = c.createGain()
@@ -77,7 +77,6 @@ export class Score {
     this.air.Q.value = -4
     source.connect(this.air).connect(this.breeze)
     source.start()
-    await active
     await Promise.all(
       samples.map(async (name) => {
         const response = await fetch(import.meta.env.BASE_URL + 'audio/' + name + '.mp3')
@@ -110,13 +109,16 @@ export class Score {
     schedule()
     window.setInterval(schedule, 930)
   }
+  unlock() {
+    if (this.ctx?.state === 'suspended') void this.ctx.resume().catch(() => {})
+  }
   async toggle() {
     if (this.busy) return
     this.busy = true
     try {
       if (!this.ctx) await this.init()
+      else if (!this.on) this.unlock()
       const c = this.ctx!
-      if (!this.on) await c.resume()
       this.on = !this.on
       this.master.gain.setTargetAtTime(this.on ? 0.81 : 0, c.currentTime, this.on ? 0.27 : 0.079)
       if (!this.on)
