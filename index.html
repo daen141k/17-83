@@ -7,8 +7,15 @@
     <meta name="description" content="17:83 — снежный перевал, на котором минута длится 83 секунды." />
     <title>17:83 — Белая мгла</title>
     <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link rel="stylesheet" href="/src/entry.css" />
   </head>
   <body>
+    <div id="entry">
+      <img src="/entry/mark.svg" alt="" width="58" height="51" />
+      <div id="entry-loading" role="status" aria-label="Загрузка"></div>
+      <button id="entry-start" type="button" hidden>Нажмите, чтобы продолжить</button>
+    </div>
+    <noscript><style>#entry{display:none}</style></noscript>
     <main>
       <canvas
         id="scene"

@@ -49,9 +49,12 @@ export class Score {
     s.stop(end)
     return end
   }
+  private loading?: Promise<void>
+  preload() {
+    return this.loading ??= this.init()
+  }
   private async init() {
     const c = (this.ctx = new AudioContext())
-    void c.resume().catch(() => {})
     this.master = c.createGain()
     this.master.gain.value = 0
     this.gears = c.createGain()
@@ -116,8 +119,9 @@ export class Score {
     if (this.busy) return
     this.busy = true
     try {
-      if (!this.ctx) await this.init()
-      else if (!this.on) this.unlock()
+      const ready = this.preload()
+      if (!this.on) this.unlock()
+      await ready
       const c = this.ctx!
       this.on = !this.on
       this.master.gain.setTargetAtTime(this.on ? 0.81 : 0, c.currentTime, this.on ? 0.27 : 0.079)
@@ -129,6 +133,7 @@ export class Score {
     } catch (e) {
       void this.ctx?.close()
       this.ctx = undefined
+      this.loading = undefined
       this.on = false
       throw e
     } finally {

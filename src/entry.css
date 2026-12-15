@@ -1,0 +1,52 @@
+@font-face {
+  font-family: entry-mono;
+  src: url('/entry/ibm-plex-mono-latin.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: entry-mono;
+  src: url('/entry/ibm-plex-mono-cyrillic.woff2') format('woff2');
+  font-display: swap;
+  unicode-range: U+0400-052F, U+2116;
+}
+#entry {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 26px;
+  background: #09171e;
+  color: #f4f6f7;
+  transition: opacity .32s ease;
+}
+#entry.is-leaving { opacity: 0; pointer-events: none; }
+#entry-loading {
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #76909c;
+  border-top-color: #ff5146;
+  border-radius: 50%;
+  animation: entry-spin .8s linear infinite;
+}
+#entry-start {
+  min-height: 44px;
+  padding: 8px 18px;
+  font: 500 13px entry-mono, monospace;
+  color: inherit;
+  border: 1px solid #76909c;
+  border-radius: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#entry-start:hover, #entry-start:focus-visible { border-color: #ff5146; }
+#entry-start:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+#entry [hidden] { display: none; }
+@keyframes entry-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+  #entry { transition: none; }
+  #entry-loading { animation-duration: 2s; }
+}

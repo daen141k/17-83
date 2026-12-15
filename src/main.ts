@@ -51,10 +51,28 @@ get('sound').onclick = () => {
 }
 for (const event of ['pointerdown', 'touchend', 'keydown', 'click']) {
   window.addEventListener(event, (e) => {
-    if (soundWanted && !get('sound').contains(e.target as Node)) score.unlock()
+    if (soundWanted && score.on && !get('sound').contains(e.target as Node)) score.unlock()
   }, true)
 }
-void syncSound()
+const entry = get('entry')
+const enter = get<HTMLButtonElement>('entry-start')
+const main = document.querySelector('main')!
+main.inert = true
+void Promise.allSettled([
+  document.fonts.load('500 13px entry-mono', enter.textContent ?? ''),
+  score.preload(),
+]).then(() => {
+  get('entry-loading').hidden = true
+  enter.hidden = false
+  enter.focus({ preventScroll: true })
+})
+enter.addEventListener('click', () => {
+  void syncSound()
+  main.inert = false
+  if (enter.matches(':focus-visible')) get('home').focus({ preventScroll: true })
+  entry.classList.add('is-leaving')
+  window.setTimeout(() => entry.remove(), reduced.matches ? 0 : 340)
+}, { once: true })
 if (!document.fullscreenEnabled) get('full').style.visibility = 'hidden'
 get('full').onclick = async () => {
   try {
